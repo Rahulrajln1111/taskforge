@@ -5,6 +5,7 @@ const envSchema = z.object({
     DATABASE_URL : z.url(),
     PORT :z.coerce.number(),
     HOST : z.string().default("0.0.0.0"),
+    JWT_SECRET: z.string().min(32),
 });
 
 
