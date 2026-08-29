@@ -4,6 +4,7 @@ import { error } from 'console';
 export async function authenticate(request:FastifyRequest,reply:FastifyReply):Promise<void> {
     
     try{
+        
     await request.jwtVerify();
 
     }

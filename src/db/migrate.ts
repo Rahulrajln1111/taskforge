@@ -1,9 +1,7 @@
-import { error, time } from 'console';
 import { dbPool } from '../config/databases.js';
 import fs from "fs";
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { fi } from 'zod/locales';
 
 const _filename = fileURLToPath(import.meta.url)
 const _dirname = path.dirname(_filename)

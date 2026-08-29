@@ -54,6 +54,7 @@ export async function authRoutes(app:FastifyInstance) {
     app.get("/auth/me",{preHandler:authenticate},async (request,reply)=>{
 
         const userId = (request.user as any).sub;
+        console.log(userId);
 
         const {rows} = await dbPool.query("SELECT id , name ,email FROM users WHERE id = $1",[userId]);
 

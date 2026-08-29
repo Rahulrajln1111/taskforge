@@ -1,16 +1,28 @@
 import fastify from "fastify";
 import jwtPlugin from "./plugins/jwt.js"
 import { authRoutes } from "./modules/auth/auth.routes.js";
+import { projectRoutes } from "./modules/projects/project.routes.js";
+
+export interface JwtPayload {
+  sub: string;
+  email: string;
+}
+
+
 export async function buildApp() {
 
     const app = fastify({logger:true});
+   
+
 
    await app.register(jwtPlugin);
-   await app.register(authRoutes,{prefix:"/api"});
 
     app.get("/health", async () => {
     return { status: "OK" };
   });
+
+   await app.register(authRoutes,{prefix:"/api"});
+   await app.register(projectRoutes,{prefix:"/api/v1"});
 
   return app;
     

@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "migrate": "tsx src/db/migrate.ts",
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js",
-    "migrate": "tsx src/db/migrate.ts"
+    "start": "node dist/index.js"
+    
   },
   "type": "module",
   "keywords": [],
